@@ -6,7 +6,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  let lang = store.get('mk_lang', 'en');
+  let lang = store.get('mk_lang', (navigator.language || '').toLowerCase().indexOf('he') === 0 ? 'he' : 'en');
   let theme = store.get('mk_theme', (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
   let prog = store.get('mk_prog', { done: {}, check: {}, best: 0 });
   const li = () => (lang === 'he' ? 0 : 1);
